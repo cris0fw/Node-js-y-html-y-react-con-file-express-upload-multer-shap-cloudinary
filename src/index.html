@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nodejs file uploader</title>
+  </head>
+  <body>
+    <h1>Node js file uploader</h1>
+    <form id="uploadForm" enctype="multipart/form-data">
+      <input type="file" id="myFiles" accept="image/*" multiple />
+      <button>Submit</button>
+    </form>
+    <h3></h3>
+    <h2></h2>
+  </body>
+
+  <script>
+    const form = document.getElementById("uploadForm");
+
+    const sendFiles = async () => {
+      const input = document.getElementById("myFiles");
+      const formData = new FormData();
+
+      for (const file of input.files) {
+        formData.append("files", file);
+      }
+
+      const response = await fetch("http://localhost:4000/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      document.querySelector("h2").textContent = `Status: ${data.status}`;
+      document.querySelector("h3").textContent = data.message;
+
+      console.log(data);
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendFiles();
+    });
+  </script>
+</html>
