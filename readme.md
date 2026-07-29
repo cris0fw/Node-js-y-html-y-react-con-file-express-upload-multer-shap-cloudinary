@@ -251,7 +251,7 @@ form.addEventListener("submit", (e) => {
 });
 ```
 
-## React
+## React usando formData / multi/part multer 
 
 ```tsx
 import { useState } from "react";
